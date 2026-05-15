@@ -1,0 +1,1480 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Bahnschrift, "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101312;
+  color: #eef3ed;
+  --bg: #101312;
+  --surface: #191f1d;
+  --surface-2: #222925;
+  --line: #354039;
+  --text: #eef3ed;
+  --muted: #9dac9f;
+  --green: #8fd694;
+  --teal: #70c7c0;
+  --amber: #f0b75d;
+  --red: #ee786f;
+  --blue: #7aa9ff;
+  --purple: #b78cf3;
+  --terminal: #c7f36b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(112, 199, 192, 0.08), transparent 240px),
+    radial-gradient(circle at 12% 8%, rgba(143, 214, 148, 0.1), transparent 240px),
+    var(--bg);
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: #24302a;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--teal);
+  background: #2e3b35;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(5, 14, 11, 0.24);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--terminal);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.screen {
+  width: min(1480px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.base-hero,
+.screen-header,
+.raid-topbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.base-hero p,
+.screen-header p,
+.raid-topbar p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.wallet-card,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(25, 31, 29, 0.9);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+}
+
+.wallet-card {
+  display: flex;
+  min-width: 260px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+}
+
+.wallet-card span,
+.wallet-card small,
+.muted {
+  color: var(--muted);
+}
+
+.wallet-card strong {
+  font-size: 24px;
+  color: var(--amber);
+}
+
+.panel {
+  padding: 16px;
+}
+
+.panel-title {
+  margin-bottom: 12px;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.base-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+}
+
+.market-panel {
+  grid-column: 1 / -1;
+}
+
+.slot-grid,
+.status-grid,
+.map-meta,
+.result-stats {
+  display: grid;
+  gap: 10px;
+}
+
+.slot-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: #dce7de;
+}
+
+.status-grid {
+  grid-template-columns: 1fr auto;
+}
+
+.status-grid span,
+.value-line {
+  color: var(--muted);
+}
+
+.value-banner {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid rgba(240, 183, 93, 0.38);
+  border-radius: 6px;
+  background: rgba(240, 183, 93, 0.1);
+  color: var(--amber);
+  font-weight: 800;
+}
+
+.button-row,
+.header-actions,
+.combat-actions,
+.loot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.primary-btn {
+  border-color: rgba(143, 214, 148, 0.65);
+  background: #2a4934;
+  color: #f4fff6;
+  font-weight: 800;
+}
+
+.danger-btn {
+  border-color: rgba(238, 120, 111, 0.55);
+  background: #4a2926;
+}
+
+.toast-line {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(112, 199, 192, 0.5);
+  border-radius: 6px;
+  background: rgba(112, 199, 192, 0.1);
+}
+
+.stash-list,
+.item-list,
+.condition-row,
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.loot-pill,
+.danger-chip,
+.success-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 5px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  background: #222925;
+  font-size: 12px;
+}
+
+.success-chip {
+  border-color: rgba(143, 214, 148, 0.45);
+  color: var(--green);
+}
+
+.danger-chip,
+.danger-text {
+  border-color: rgba(238, 120, 111, 0.5);
+  color: var(--red);
+}
+
+.rarity-灰色 {
+  color: #c8cfca;
+  border-color: #6c756f;
+}
+
+.rarity-绿色 {
+  color: var(--green);
+  border-color: rgba(143, 214, 148, 0.55);
+}
+
+.rarity-蓝色 {
+  color: var(--blue);
+  border-color: rgba(122, 169, 255, 0.55);
+}
+
+.rarity-紫色 {
+  color: var(--purple);
+  border-color: rgba(183, 140, 243, 0.58);
+}
+
+.rarity-金色 {
+  color: var(--amber);
+  border-color: rgba(240, 183, 93, 0.65);
+}
+
+.rarity-红色 {
+  color: #ff9d96;
+  border-color: rgba(238, 120, 111, 0.75);
+  background: rgba(238, 120, 111, 0.08);
+}
+
+.loadout-layout,
+.map-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.loadout-layout > .panel:first-child {
+  grid-column: 1 / -1;
+}
+
+.shop-list {
+  display: grid;
+  max-height: 360px;
+  overflow: auto;
+  gap: 8px;
+}
+
+.shop-list button {
+  text-align: left;
+}
+
+.map-card {
+  display: flex;
+  min-height: 310px;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.map-card p,
+.area-list span {
+  color: var(--muted);
+}
+
+.map-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.map-card-top span {
+  color: var(--amber);
+  font-weight: 800;
+}
+
+.map-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: #d4ded6;
+  font-size: 13px;
+}
+
+.area-list {
+  display: grid;
+  gap: 6px;
+  min-height: 58px;
+}
+
+.disabled-card {
+  opacity: 0.58;
+}
+
+.raid-topbar {
+  align-items: center;
+}
+
+.movement-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  gap: 6px;
+}
+
+.movement-pad button:first-child {
+  grid-column: 2;
+}
+
+.movement-pad button:nth-child(2) {
+  grid-column: 1;
+}
+
+.movement-pad button:nth-child(3) {
+  grid-column: 2;
+}
+
+.movement-pad button:nth-child(4) {
+  grid-column: 3;
+}
+
+.raid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.75fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.raid-main-column,
+.raid-side-column {
+  display: grid;
+  gap: 16px;
+}
+
+.map-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.map-cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  background: #1a201d;
+}
+
+.cell-unknown {
+  color: #56635b;
+  background: #111512;
+}
+
+.cell-road {
+  color: #cfd8d1;
+  background: #27302b;
+}
+
+.cell-loot,
+.cell-office,
+.cell-building {
+  color: var(--green);
+  background: #1d2d22;
+}
+
+.cell-highValueLoot,
+.cell-safeRoom,
+.cell-serverRoom,
+.cell-lockedRoom {
+  color: var(--amber);
+  background: #332b1f;
+}
+
+.cell-weaponCache {
+  color: var(--blue);
+  background: #1c2737;
+}
+
+.cell-medical {
+  color: var(--teal);
+  background: #1b302f;
+}
+
+.cell-enemyPatrol,
+.cell-sniperZone,
+.cell-bossArea,
+.cell-danger {
+  color: var(--red);
+  background: #371d1b;
+}
+
+.cell-extraction {
+  color: var(--green);
+  background: #29432e;
+}
+
+.player-cell {
+  outline: 2px solid #eef3ed;
+  outline-offset: 1px;
+  color: #101312;
+  background: var(--green);
+}
+
+.legend-row {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.container-line,
+.inventory-heading,
+.enemy-card,
+.extraction-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.search-box,
+.enemy-card,
+.extraction-card {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.loot-results,
+.inventory-groups,
+.gear-lines {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.loot-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.loot-panel-heading .panel-title {
+  margin-bottom: 4px;
+}
+
+.loot-panel-heading strong {
+  display: block;
+  font-size: 20px;
+  color: #f4fff6;
+}
+
+.compact-container-line {
+  padding: 9px 10px;
+  border: 1px solid rgba(112, 199, 192, 0.22);
+  border-radius: 6px;
+  background: rgba(112, 199, 192, 0.06);
+}
+
+.compact-search-chip {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 10px;
+}
+
+.loot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #171d1a;
+}
+
+.loot-panel-has-results {
+  border-color: rgba(143, 214, 148, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(143, 214, 148, 0.12),
+    0 0 24px rgba(143, 214, 148, 0.08);
+}
+
+.loot-panel-has-results .loot-results {
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.loot-panel-has-results .compact-container-line {
+  display: none;
+}
+
+.loot-panel-has-results .loot-row {
+  padding: 13px;
+  border-color: rgba(112, 199, 192, 0.36);
+  background: rgba(24, 36, 33, 0.96);
+}
+
+.loot-panel-has-results .loot-row strong {
+  font-size: 17px;
+}
+
+.loot-panel-has-results .loot-row p {
+  font-size: 14px;
+}
+
+.loot-panel-priority {
+  border-color: rgba(143, 214, 148, 0.56);
+  box-shadow:
+    0 0 0 1px rgba(143, 214, 148, 0.16),
+    0 0 28px rgba(143, 214, 148, 0.08);
+}
+
+.loot-empty-state {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px dashed rgba(112, 199, 192, 0.35);
+  border-radius: 6px;
+  background: rgba(112, 199, 192, 0.05);
+}
+
+.loot-empty-state strong {
+  color: #f4fff6;
+}
+
+.loot-empty-state p {
+  color: var(--muted);
+}
+
+.loot-row p,
+.gear-lines p,
+.enemy-card p,
+.extraction-card p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.inventory-group {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.inventory-group:last-child {
+  border-bottom: 0;
+}
+
+.compact {
+  margin-top: 8px;
+}
+
+.active-combat {
+  border-color: rgba(238, 120, 111, 0.7);
+  box-shadow: 0 0 0 1px rgba(238, 120, 111, 0.15);
+}
+
+.combat-actions {
+  margin-top: 12px;
+}
+
+.log-panel {
+  max-height: 340px;
+}
+
+.log-list {
+  display: flex;
+  max-height: 280px;
+  flex-direction: column;
+  gap: 6px;
+  overflow: auto;
+  color: #dbe6dc;
+  font-size: 13px;
+}
+
+.result-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+.result-card {
+  width: min(820px, 100%);
+}
+
+.result-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-title span {
+  color: var(--amber);
+  font-weight: 800;
+}
+
+.result-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0;
+}
+
+.result-stats div {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.result-stats span {
+  color: var(--muted);
+}
+
+.result-loot,
+.result-log {
+  margin-bottom: 16px;
+}
+
+.result-log {
+  display: grid;
+  max-height: 220px;
+  overflow: auto;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .base-layout,
+  .raid-layout,
+  .loadout-layout,
+  .map-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .raid-side-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .screen {
+    width: min(100vw - 20px, 1480px);
+    padding-top: 12px;
+  }
+
+  .base-hero,
+  .screen-header,
+  .raid-topbar,
+  .loot-row,
+  .result-title {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .loot-row {
+    display: flex;
+  }
+
+  .slot-grid,
+  .result-stats,
+  .map-meta {
+    grid-template-columns: 1fr;
+  }
+
+.map-cell {
+    font-size: 11px;
+  }
+}
+
+/* Tactical terminal upgrade */
+.panel,
+.wallet-card {
+  backdrop-filter: blur(10px);
+}
+
+.raid-status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left-width: 5px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(199, 243, 107, 0.08), transparent 55%),
+    rgba(18, 24, 21, 0.95);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26);
+}
+
+.raid-status-banner strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 24px;
+}
+
+.raid-status-banner p,
+.container-line p {
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.status-kicker {
+  color: var(--terminal);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.status-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-metrics span {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.18);
+  color: #dce7de;
+}
+
+.banner-danger {
+  border-left-color: var(--red);
+  background:
+    linear-gradient(90deg, rgba(238, 120, 111, 0.2), transparent 62%),
+    rgba(30, 18, 17, 0.96);
+}
+
+.banner-search,
+.banner-warning {
+  border-left-color: var(--amber);
+}
+
+.banner-extract {
+  border-left-color: var(--green);
+}
+
+.encounter-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  padding: 15px 18px;
+  border: 1px solid rgba(238, 120, 111, 0.62);
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(135deg, rgba(238, 120, 111, 0.1) 0 8px, transparent 8px 18px),
+    #241715;
+}
+
+.encounter-strip span {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.encounter-strip strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 22px;
+}
+
+.encounter-strip p {
+  margin-top: 4px;
+  color: #f0c8c3;
+}
+
+.threat-badge {
+  border: 1px solid rgba(238, 120, 111, 0.62);
+  border-radius: 5px;
+  padding: 8px 10px;
+  background: rgba(238, 120, 111, 0.12);
+}
+
+.action-hint-bar {
+  margin: -4px 0 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(112, 199, 192, 0.28);
+  border-radius: 6px;
+  background: rgba(112, 199, 192, 0.08);
+  color: #d7e9df;
+}
+
+.action-hint-bar.has-feedback {
+  border-color: rgba(240, 183, 93, 0.45);
+  background: rgba(240, 183, 93, 0.1);
+  color: #ffe1aa;
+}
+
+.raid-layout {
+  grid-template-columns: minmax(0, 1.35fr) minmax(380px, 0.75fr);
+}
+
+.map-cell {
+  font-size: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.player-cell {
+  outline: 3px solid var(--terminal);
+  outline-offset: 2px;
+  background: var(--terminal);
+  box-shadow: 0 0 18px rgba(199, 243, 107, 0.34);
+}
+
+.cell-searchable {
+  border-color: rgba(240, 183, 93, 0.75);
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 183, 93, 0.22),
+    0 0 12px rgba(240, 183, 93, 0.18);
+}
+
+.cell-extractable {
+  border-color: rgba(143, 214, 148, 0.8);
+}
+
+.cell-threat {
+  border-color: rgba(238, 120, 111, 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgba(238, 120, 111, 0.2),
+    0 0 12px rgba(238, 120, 111, 0.14);
+}
+
+.legend-row b {
+  color: var(--terminal);
+}
+
+.current-tile-panel {
+  border-color: rgba(112, 199, 192, 0.26);
+}
+
+.tile-has-search {
+  border-color: rgba(240, 183, 93, 0.52);
+  box-shadow: 0 0 0 1px rgba(240, 183, 93, 0.12);
+}
+
+.tile-searching {
+  border-color: rgba(199, 243, 107, 0.58);
+  box-shadow:
+    0 0 0 1px rgba(199, 243, 107, 0.16),
+    0 0 24px rgba(199, 243, 107, 0.08);
+}
+
+.tile-has-extraction {
+  border-color: rgba(143, 214, 148, 0.5);
+}
+
+.tile-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tile-heading p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.tile-glyph {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-weight: 900;
+}
+
+.tile-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tile-facts span {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 7px 8px;
+  color: #dce7de;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.tile-callout,
+.inline-alert,
+.inline-feedback,
+.high-value-alert,
+.combat-loadout-card,
+.combat-advice,
+.combat-last-result,
+.next-step-card,
+.access-card,
+.result-summary-card {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.tile-callout p,
+.combat-loadout-card p,
+.combat-advice p,
+.combat-last-result p,
+.next-step-card p,
+.access-card p,
+.result-summary-card p,
+.result-summary-card span {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.search-callout {
+  border-color: rgba(240, 183, 93, 0.52);
+  background: rgba(240, 183, 93, 0.08);
+}
+
+.tile-searching .search-callout {
+  border-color: rgba(199, 243, 107, 0.58);
+  background: rgba(199, 243, 107, 0.08);
+}
+
+.search-callout-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.embedded-search-box {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.embedded-search-box .search-cta {
+  margin-top: 10px;
+}
+
+.extraction-callout,
+.access-ready {
+  border-color: rgba(143, 214, 148, 0.42);
+}
+
+.inline-alert,
+.access-locked {
+  border-color: rgba(238, 120, 111, 0.45);
+  color: #ffb4ae;
+  background: rgba(238, 120, 111, 0.08);
+}
+
+.inline-feedback {
+  border-color: rgba(240, 183, 93, 0.42);
+  color: #ffe1aa;
+  background: rgba(240, 183, 93, 0.08);
+}
+
+.high-value-alert {
+  display: grid;
+  gap: 4px;
+  border-color: rgba(240, 183, 93, 0.62);
+  color: var(--amber);
+  background: rgba(240, 183, 93, 0.1);
+}
+
+.loot-panel-ready {
+  border-color: rgba(240, 183, 93, 0.46);
+}
+
+.loot-panel-searching {
+  border-color: rgba(199, 243, 107, 0.52);
+}
+
+.search-cta {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.search-progress-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #eef3ed;
+}
+
+.search-progress-track {
+  height: 10px;
+  margin: 10px 0;
+  overflow: hidden;
+  border: 1px solid rgba(199, 243, 107, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.search-progress-track div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--terminal), var(--amber));
+  transition: width 220ms ease;
+}
+
+.loot-rarity-group {
+  display: grid;
+  gap: 8px;
+}
+
+.loot-rarity-title {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.active-combat {
+  box-shadow:
+    0 0 0 1px rgba(238, 120, 111, 0.15),
+    0 0 28px rgba(238, 120, 111, 0.12);
+}
+
+.enemy-card {
+  align-items: stretch;
+}
+
+.enemy-card meter {
+  width: 120px;
+  height: 16px;
+  align-self: center;
+  accent-color: var(--red);
+}
+
+.combat-loadout-card span,
+.combat-last-result span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.combat-advice {
+  border-color: rgba(199, 243, 107, 0.35);
+  background: rgba(199, 243, 107, 0.06);
+}
+
+.vital-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.vital-strip span {
+  color: var(--muted);
+}
+
+.vital-stable strong {
+  color: var(--green);
+}
+
+.vital-warning strong {
+  color: var(--amber);
+}
+
+.vital-critical {
+  border-color: rgba(238, 120, 111, 0.6);
+}
+
+.vital-critical strong {
+  color: var(--red);
+}
+
+.rarity-灰色 {
+  color: #c8cfca;
+  border-color: #6c756f;
+}
+
+.rarity-绿色 {
+  color: var(--green);
+  border-color: rgba(143, 214, 148, 0.55);
+}
+
+.rarity-蓝色 {
+  color: var(--blue);
+  border-color: rgba(122, 169, 255, 0.55);
+}
+
+.rarity-紫色 {
+  color: var(--purple);
+  border-color: rgba(183, 140, 243, 0.58);
+}
+
+.rarity-金色 {
+  color: var(--amber);
+  border-color: rgba(240, 183, 93, 0.65);
+}
+
+.rarity-红色 {
+  color: #ff9d96;
+  border-color: rgba(238, 120, 111, 0.75);
+  background: rgba(238, 120, 111, 0.08);
+}
+
+@media (max-width: 720px) {
+  .raid-status-banner,
+  .encounter-strip,
+  .enemy-card,
+  .container-line {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tile-facts,
+  .status-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Compact raid workstation */
+.raid-screen {
+  display: flex;
+  width: min(1620px, calc(100vw - 24px));
+  height: 100dvh;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.raid-screen .raid-status-banner {
+  margin-bottom: 8px;
+  padding: 10px 14px;
+}
+
+.raid-screen .raid-status-banner strong {
+  font-size: 20px;
+}
+
+.raid-screen .encounter-strip {
+  margin-bottom: 8px;
+  padding: 10px 14px;
+}
+
+.raid-screen .raid-topbar {
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(15, 20, 18, 0.78);
+}
+
+.raid-screen .raid-topbar h1 {
+  font-size: 24px;
+}
+
+.raid-screen .raid-topbar p {
+  margin-top: 4px;
+}
+
+.raid-screen .movement-pad {
+  grid-template-columns: repeat(3, 36px);
+}
+
+.raid-screen .movement-pad button {
+  min-height: 34px;
+  padding: 4px;
+}
+
+.raid-screen .raid-layout {
+  grid-template-columns: minmax(500px, 1.35fr) minmax(360px, 0.92fr) minmax(320px, 0.78fr);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.raid-map-column,
+.raid-operation-column,
+.raid-side-column {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.raid-map-column,
+.raid-operation-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.raid-map-column .map-panel,
+.raid-operation-column .loot-panel,
+.raid-side-column .raid-tab-content,
+.raid-tab-content > .panel {
+  min-height: 0;
+}
+
+.raid-map-column .map-panel {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.raid-map-column .map-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 2px;
+}
+
+.raid-operation-column .action-hint-bar {
+  margin: 0;
+}
+
+.raid-operation-column .current-tile-panel,
+.raid-operation-column .loot-panel {
+  padding: 12px;
+}
+
+.raid-operation-column .loot-panel {
+  flex: 0 0 auto;
+  min-height: 180px;
+  overflow: visible;
+}
+
+.raid-operation-column .loot-panel .compact-container-line,
+.raid-operation-column .loot-panel .inline-feedback {
+  margin-top: 8px;
+}
+
+.raid-operation-column .loot-panel .loot-actions {
+  flex-wrap: wrap;
+}
+
+.raid-operation-column .loot-panel .loot-actions button {
+  padding: 7px 9px;
+}
+
+.raid-operation-column .current-tile-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.raid-operation-column.has-priority-loot .loot-panel {
+  min-height: 260px;
+}
+
+.raid-operation-column.has-priority-loot .current-tile-panel {
+  flex: 0 0 auto;
+}
+
+.raid-side-column .combat-panel {
+  padding: 12px;
+}
+
+.raid-side-column .enemy-card {
+  align-items: flex-start;
+}
+
+.raid-side-column .enemy-card meter {
+  width: 84px;
+}
+
+.raid-side-column .combat-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.raid-side-column .combat-actions button {
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px;
+  font-size: 12px;
+}
+
+.raid-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.raid-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(13, 18, 16, 0.85);
+}
+
+.raid-tabs button {
+  min-width: 0;
+  padding: 7px 5px;
+  font-size: 13px;
+}
+
+.raid-tabs button.active {
+  border-color: rgba(199, 243, 107, 0.68);
+  background: rgba(199, 243, 107, 0.14);
+  color: var(--terminal);
+}
+
+.raid-tabs .danger-tab {
+  border-color: rgba(238, 120, 111, 0.62);
+  color: #ffb4ae;
+}
+
+.raid-tab-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.raid-tab-content > .panel {
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+}
+
+.raid-tab-content .panel-title {
+  margin-bottom: 8px;
+}
+
+.raid-tab-content .log-list {
+  max-height: none;
+}
+
+.inventory-item-list {
+  display: grid;
+  gap: 8px;
+}
+
+.inventory-item-card {
+  display: grid;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.inventory-item-card div:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.inventory-item-card span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.inventory-actions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.inventory-actions button {
+  min-width: 0;
+  padding: 6px 5px;
+  font-size: 12px;
+}
+
+.stash-pill {
+  gap: 8px;
+}
+
+.stash-pill button {
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+.loot-actions .primary-btn {
+  order: -1;
+}
+
+@media (max-width: 1180px) {
+  .raid-screen {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .raid-screen .raid-layout {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .raid-map-column .map-panel {
+    height: auto;
+  }
+
+  .raid-map-column .map-grid {
+    max-height: 68vh;
+  }
+
+  .raid-tab-content {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 720px) {
+  .raid-screen {
+    width: min(100vw - 16px, 1620px);
+  }
+
+  .raid-tabs,
+  .inventory-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

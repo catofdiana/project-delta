@@ -1,0 +1,60 @@
+import type { Ammo } from '../types/weapon'
+
+const ammo = (
+  id: string,
+  name: string,
+  caliber: string,
+  penetrationLevel: Ammo['penetrationLevel'],
+  fleshMultiplier: number,
+  armorMultiplier: number,
+  rarity: Ammo['rarity'],
+  baseValue: number,
+  description: string,
+): Ammo => ({
+  id,
+  name,
+  caliber,
+  penetrationLevel,
+  fleshMultiplier,
+  armorMultiplier,
+  rarity,
+  baseValue,
+  stackSize: caliber === '12 Gauge' ? 20 : 60,
+  description,
+})
+
+export const AMMO_ITEMS: Ammo[] = [
+  ammo('ammo-9x19-flesh', '9x19mm RIP 肉伤弹', '9x19mm', 1, 1.35, 0.55, '绿色', 80, '低穿透高肉伤，适合攻击四肢和无护甲部位。'),
+  ammo('ammo-9x19-fmj', '9x19mm FMJ 均衡弹', '9x19mm', 3, 1, 1, '蓝色', 160, '均衡手枪和冲锋枪弹。'),
+  ammo('ammo-9x19-ap', '9x19mm AP 高穿弹', '9x19mm', 5, 0.82, 1.32, '紫色', 420, '对护甲更可靠，肉体伤害略低。'),
+  ammo('ammo-45-hp', '.45 ACP 空尖弹', '.45 ACP', 1, 1.42, 0.5, '绿色', 90, '大口径低穿透肉伤弹。'),
+  ammo('ammo-45-fmj', '.45 ACP FMJ 均衡弹', '.45 ACP', 3, 1.08, 0.95, '蓝色', 190, '兼顾肉伤和护甲消耗。'),
+  ammo('ammo-45-ap', '.45 ACP AP 高穿弹', '.45 ACP', 5, 0.86, 1.28, '紫色', 460, '适合冲锋枪近距离破甲。'),
+  ammo('ammo-556-warmage', '5.56x45mm Warmage 肉伤弹', '5.56x45mm', 2, 1.28, 0.65, '绿色', 140, '高肉伤低穿透步枪弹。'),
+  ammo('ammo-556-m855', '5.56x45mm M855 均衡弹', '5.56x45mm', 4, 1, 1.06, '蓝色', 280, '常用均衡步枪弹。'),
+  ammo('ammo-556-m995', '5.56x45mm M995 高穿弹', '5.56x45mm', 6, 0.78, 1.45, '金色', 900, '高等级穿透弹，适合高护甲目标。'),
+  ammo('ammo-545-ps', '5.45x39mm PS 肉伤弹', '5.45x39mm', 2, 1.22, 0.7, '绿色', 120, '低成本步枪弹。'),
+  ammo('ammo-545-bp', '5.45x39mm BP 均衡弹', '5.45x39mm', 4, 1, 1.08, '蓝色', 260, 'AKS-74 常用弹。'),
+  ammo('ammo-545-bs', '5.45x39mm BS 高穿弹', '5.45x39mm', 6, 0.8, 1.42, '金色', 840, '对高等级护甲有效。'),
+  ammo('ammo-76239-hp', '7.62x39mm HP 肉伤弹', '7.62x39mm', 2, 1.32, 0.62, '绿色', 150, '大威力肉伤弹。'),
+  ammo('ammo-76239-ps', '7.62x39mm PS 均衡弹', '7.62x39mm', 4, 1.08, 1.04, '蓝色', 310, 'AKM 和 MK47 常用弹。'),
+  ammo('ammo-76239-bp', '7.62x39mm BP 高穿弹', '7.62x39mm', 6, 0.86, 1.48, '金色', 980, '高穿透步枪弹。'),
+  ammo('ammo-76251-sp', '7.62x51mm SP 肉伤弹', '7.62x51mm', 2, 1.36, 0.68, '绿色', 220, '战斗步枪低穿肉伤弹。'),
+  ammo('ammo-76251-m80', '7.62x51mm M80 均衡弹', '7.62x51mm', 5, 1.02, 1.16, '紫色', 560, '中高穿透战斗步枪弹。'),
+  ammo('ammo-76251-m61', '7.62x51mm M61 高穿弹', '7.62x51mm', 7, 0.82, 1.56, '红色', 1380, '顶级穿透，适合打重甲。'),
+  ammo('ammo-76254r-sp', '7.62x54R 软尖弹', '7.62x54R', 3, 1.34, 0.82, '蓝色', 260, '狙击枪肉伤弹。'),
+  ammo('ammo-76254r-lps', '7.62x54R LPS 均衡弹', '7.62x54R', 5, 1.04, 1.18, '紫色', 620, 'SVD 常用均衡弹。'),
+  ammo('ammo-76254r-sniper', '7.62x54R SNB 高穿弹', '7.62x54R', 7, 0.84, 1.58, '红色', 1480, '远距离高穿透弹。'),
+  ammo('ammo-9x39-sp5', '9x39mm SP-5 肉伤弹', '9x39mm', 3, 1.26, 0.84, '蓝色', 300, '亚音速肉伤较高。'),
+  ammo('ammo-9x39-sp6', '9x39mm SP-6 均衡弹', '9x39mm', 5, 1, 1.16, '紫色', 640, '兼顾消音和穿透。'),
+  ammo('ammo-9x39-bp', '9x39mm BP 高穿弹', '9x39mm', 6, 0.86, 1.42, '金色', 1080, 'VSS 和 SR-3M 高穿弹。'),
+  ammo('ammo-12g-buck', '12 Gauge 鹿弹', '12 Gauge', 1, 1.48, 0.45, '绿色', 110, '近距离肉伤强，护甲效果差。'),
+  ammo('ammo-12g-slug', '12 Gauge 独头弹', '12 Gauge', 3, 1.12, 0.95, '蓝色', 260, '中距离可用的均衡霰弹。'),
+  ammo('ammo-12g-ap20', '12 Gauge AP-20', '12 Gauge', 5, 0.9, 1.26, '紫色', 620, '高穿透独头弹。'),
+  ammo('ammo-50ae-hp', '.50 AE 空尖弹', '.50 AE', 2, 1.45, 0.62, '蓝色', 260, '大口径手枪肉伤弹。'),
+  ammo('ammo-50ae-fmj', '.50 AE FMJ', '.50 AE', 4, 1.1, 1.04, '紫色', 520, '大口径均衡弹。'),
+  ammo('ammo-50ae-ap', '.50 AE AP', '.50 AE', 6, 0.9, 1.38, '金色', 940, '大口径高穿弹。'),
+]
+
+export const getAmmoById = (id: string) => AMMO_ITEMS.find((ammoItem) => ammoItem.id === id)
+export const getAmmoByCaliber = (caliber: string) => AMMO_ITEMS.filter((ammoItem) => ammoItem.caliber === caliber)

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.npm-cache/
+.tools/
+.codex/
+.codex-vite*.log
+.vite-dev*.log
+*.tsbuildinfo
